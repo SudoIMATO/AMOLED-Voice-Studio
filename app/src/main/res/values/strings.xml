@@ -98,7 +98,7 @@
 
     <!-- Branding & Startup -->
     <string name="made_by_imato">made by IMATO</string>
-    <string name="made_by_imato_version">made by IMATO · v3.1</string>
+    <string name="made_by_imato_version">made by IMATO · v3.2</string>
 
     <!-- Tutorial -->
     <string name="action_watch_tutorial">Watch Tutorial</string>
@@ -146,7 +146,7 @@
     <!-- Creator Showcase -->
     <string name="creator_badge_live">LIVE PROFILE</string>
     <string name="creator_badge_label">CREATOR</string>
-    <string name="creator_subtitle">Creator of AMOLED Voice Studio · v3.1</string>
+    <string name="creator_subtitle">Creator of AMOLED Voice Studio · v3.2</string>
     <string name="creator_default_bio">Audio • Visuals • Minimal Mobile Apps</string>
     <string name="creator_follow_cta">Follow @imato_san</string>
     <string name="creator_opening_ig">Opening Instagram…</string>

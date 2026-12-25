@@ -2,14 +2,14 @@
   <img src="public/app-icon.png" alt="AMOLED Voice Studio" width="140" height="140" />
 </p>
 
-<h1 align="center">AMOLED Voice Studio 3.1 🎙️</h1>
+<h1 align="center">AMOLED Voice Studio 3.2 🎙️</h1>
 
 <p align="center">
   <strong>Pure <code>#000000</code> AMOLED voice-note recorder &amp; 2-person DM studio for Android</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.1-blueviolet?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/version-3.2-blueviolet?style=for-the-badge" alt="Version" />
   <img src="https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
   <img src="https://img.shields.io/badge/Kotlin-Compose%20M3-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
   <img src="https://img.shields.io/badge/Offline--First-Room%20%2B%20DataStore-0095F6?style=for-the-badge" alt="Offline First" />
@@ -40,7 +40,7 @@ Unlike basic voice recorders, it gives you a complete creator studio right on yo
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                   AMOLED VOICE STUDIO 3.1                           │
+│                   AMOLED VOICE STUDIO 3.2                           │
 ├─────────────────────────────────────────────────────────────────────┤
 │                                                                     │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐              │
