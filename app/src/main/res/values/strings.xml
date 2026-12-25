@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">AMOLED Voice Studio</string>
+
+    <!-- Navigation & Dock -->
+    <string name="dock_style">Style</string>
+    <string name="dock_chat">Chat</string>
+    <string name="dock_audio">Audio</string>
+
+    <!-- Header & DM -->
+    <string name="cd_back">Back</string>
+    <string name="cd_audio_call">Audio call</string>
+    <string name="cd_video_call">Video call</string>
+    <string name="cd_speaker_avatar">Speaker avatar</string>
+    <string name="label_seen">Seen</string>
+
+    <!-- Voice Note Pill -->
+    <string name="cd_play_voice_note">Play voice note</string>
+    <string name="cd_pause_voice_note">Pause voice note</string>
+    <string name="cd_waveform">Voice note waveform</string>
+    <string name="cd_playback_speed">Playback speed</string>
+
+    <!-- Clean Record Mode -->
+    <string name="clean_mode_enter">Enter Clean Record Mode</string>
+    <string name="clean_mode_exit">Exit Clean Mode</string>
+    <string name="cd_clean_canvas">Tap to show exit control</string>
+
+    <!-- Sheets Common -->
+    <string name="cd_close_sheet">Close panel</string>
+    <string name="sheet_style_title">Style</string>
+    <string name="sheet_chat_title">Chat</string>
+    <string name="sheet_audio_title">Audio</string>
+    <string name="sheet_photo_title">Send Photo</string>
+
+    <!-- Style Sheet -->
+    <string name="label_canvas_mode">Canvas Mode</string>
+    <string name="mode_dm">2-Person DM</string>
+    <string name="mode_solo">Solo Cover</string>
+    <string name="label_quick_presets">Quick Style Presets</string>
+    <string name="preset_amoled_edge">AMOLED + Edge</string>
+    <string name="preset_floating_pure">Floating Pure</string>
+    <string name="preset_ig_filled">IG Filled</string>
+    <string name="label_pill_width">Pill Width</string>
+    <string name="label_edge_width">Outer Edge Width</string>
+    <string name="label_edge_color">Edge Color</string>
+    <string name="label_interior_fill">Interior Fill</string>
+    <string name="label_hex_color">Hex</string>
+    <string name="label_amoled_text_bubbles">AMOLED Text Bubbles</string>
+    <string name="label_amoled_text_bubbles_desc">Pure black interior with subtle border</string>
+    <string name="label_timer_display">Timer Display</string>
+    <string name="timer_countdown">Countdown</string>
+    <string name="timer_elapsed">Elapsed</string>
+
+    <!-- Chat Sheet -->
+    <string name="label_active_speaker">Active Speaker</string>
+    <string name="speaker_a">Person A</string>
+    <string name="speaker_b">Person B</string>
+    <string name="label_add_text_message">Add Text Message</string>
+    <string name="hint_text_message">Write a message…</string>
+    <string name="action_add">Add</string>
+    <string name="label_add_timestamp">Centered Timestamp</string>
+    <string name="hint_timestamp">NOV 20, 12:28 PM</string>
+    <string name="action_insert">Insert</string>
+    <string name="label_profile_avatar">Profile &amp; Avatar</string>
+    <string name="label_display_name">Display Name</string>
+    <string name="label_username">Username</string>
+    <string name="label_avatar_preset">Avatar Preset</string>
+    <string name="action_upload_avatar">Upload</string>
+    <string name="label_story_ring">Header Story Ring</string>
+    <string name="label_show_bubble_avatar">Show Avatar Beside Bubbles</string>
+
+    <!-- Message Actions -->
+    <string name="action_edit_message">Edit Text</string>
+    <string name="action_move_up">Move Up</string>
+    <string name="action_move_down">Move Down</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="title_message_options">Message Options</string>
+
+    <!-- Audio Sheet -->
+    <string name="label_mic_recorder">Live Microphone Recorder</string>
+    <string name="action_start_recording">Start Recording</string>
+    <string name="action_stop_recording">Stop</string>
+    <string name="action_save_note">Save Note</string>
+    <string name="action_import_audio">Import Audio File</string>
+    <string name="action_insert_demo">Insert 0:20 Demo Clip</string>
+    <string name="label_playback_speed">Playback Speed</string>
+    <string name="solo_audio_hint">Adding audio in Solo Cover updates the centered voice note.</string>
+    <string name="mic_permission_denied">Microphone permission is required to record voice notes.</string>
+    <string name="audio_import_failed">Could not read that audio file. Try MP3, WAV, M4A, or OGG.</string>
+    <string name="recording_saved">Voice note saved</string>
+    <string name="demo_inserted">0:20 demo clip ready</string>
+    <string name="avatar_updated">Avatar updated</string>
+    <string name="recording_in_progress">Recording…</string>
+    <string name="recording_ready_to_save">Ready to save</string>
+    <string name="recording_idle_hint">Record clean vocals or room ambience directly into a pill.</string>
+    <string name="solo_empty_hint">Record, import, or insert the 0:20 demo clip in Audio.</string>
+
+    <!-- Branding & Startup -->
+    <string name="made_by_imato">made by IMATO</string>
+    <string name="made_by_imato_version">made by IMATO · v3.0</string>
+
+    <!-- Tutorial -->
+    <string name="action_watch_tutorial">Watch Tutorial</string>
+    <string name="tutorial_skip">Skip</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_back">Back</string>
+    <string name="tutorial_done">Start Studio</string>
+
+    <string name="tutorial_step_1_title">Interactive Voice Notes</string>
+    <string name="tutorial_step_1_desc">Tap Play for smooth waveform animation, drag across the bars to scrub, and tap the speed badge to switch between 1x, 1.5x, and 2x.</string>
+
+    <string name="tutorial_step_2_title">Chats, Photos &amp; Reactions</string>
+    <string name="tutorial_step_2_desc">Share photos straight from your gallery. Tap any bubble to react with any emoji, or long-press to edit, reorder, or delete.</string>
+
+    <string name="tutorial_step_3_title">Bottom Control Bar</string>
+    <string name="tutorial_step_3_desc">Message…, Mic, and Gallery let you pick Person 1 or 2. Sticker edits Chat look, + opens Style (with Clean Mode), and Camera opens @imato_san.</string>
+
+    <string name="tutorial_step_4_title">Clean Record Mode</string>
+    <string name="tutorial_step_4_desc">Hide every control for distraction-free screen recording. The exit button fades after 2 seconds — tap anywhere to bring it back.</string>
+
+    <!-- Instagram-style Message Bar -->
+    <string name="hint_ig_message">Message…</string>
+    <string name="action_send">Send</string>
+    <string name="person_1">Person 1</string>
+    <string name="person_2">Person 2</string>
+    <string name="send_as_label">Send as</string>
+    <string name="photo_import_failed">Could not load that picture. Please try another image.</string>
+    <string name="cd_ig_camera_clean_mode">Meet the creator @imato_san</string>
+    <string name="cd_ig_audio_sheet">Open audio studio</string>
+    <string name="cd_ig_gallery_send">Send photo from gallery</string>
+    <string name="action_choose_photo">Choose Photo from Gallery</string>
+    <string name="photo_solo_hint">Switch to 2-Person DM in Style to send photos in a chat.</string>
+    <string name="photo_sender_hint">This photo will be sent in the chat from the selected speaker.</string>
+    <string name="cd_ig_chat_edit">Edit chat look and profiles</string>
+    <string name="cd_ig_style_edit">Edit style</string>
+    <string name="cd_sent_photo">Sent photo</string>
+
+    <!-- Emoji Reactions -->
+    <string name="title_react_emoji">React with Emoji</string>
+    <string name="action_react_emoji">React with Emoji</string>
+    <string name="hint_custom_emoji">Type or paste any emoji…</string>
+    <string name="action_react">React</string>
+    <string name="action_remove_reaction">Remove %1$s reaction</string>
+
+    <!-- Creator Showcase -->
+    <string name="creator_badge_live">LIVE PROFILE</string>
+    <string name="creator_badge_label">CREATOR</string>
+    <string name="creator_subtitle">Creator of AMOLED Voice Studio · v3.0</string>
+    <string name="creator_default_bio">Audio • Visuals • Minimal Mobile Apps</string>
+    <string name="creator_follow_cta">Follow @imato_san</string>
+    <string name="creator_opening_ig">Opening Instagram…</string>
+    <string name="creator_back_studio">Back to Studio</string>
+    <string name="cd_close_creator">Close creator showcase</string>
+</resources>

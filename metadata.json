@@ -1,0 +1,6 @@
+{
+  "name": "AMOLED Voice Studio",
+  "description": "Offline-first AMOLED voice note and DM overlay studio with Liquid Glass controls, 60fps waveform playback, mic recording, audio import, and Clean Record mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
