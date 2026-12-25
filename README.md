@@ -235,5 +235,5 @@ sequenceDiagram
 ---
 
 <p align="center">
-  Built with 💜 by <a href="https://www.instagram.com/imato_san/"><strong>IMATO (@imato_san)</strong></a>
+  MADE by <a href="https://www.instagram.com/imato_san/"><strong>IMATO (@imato_san)</strong></a>
 </p>
