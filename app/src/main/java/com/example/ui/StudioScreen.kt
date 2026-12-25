@@ -82,6 +82,7 @@ import com.example.ui.sheets.EmojiReactionSheet
 import com.example.ui.sheets.MessageOptionsSheet
 import com.example.ui.sheets.SendPhotoSheet
 import com.example.ui.sheets.StyleSheet
+import com.example.ui.sheets.UpdateAvailableDialog
 import com.example.ui.theme.AmoledBlack
 import com.example.ui.theme.TextMuted
 import com.example.ui.theme.TextPrimary
@@ -106,6 +107,9 @@ fun StudioScreen(
     val showTutorial by viewModel.showTutorial.collectAsStateWithLifecycle()
     val creatorProfile by viewModel.creatorProfile.collectAsStateWithLifecycle()
     val showCreatorShowcase by viewModel.showCreatorShowcase.collectAsStateWithLifecycle()
+    val availableUpdate by viewModel.availableUpdate.collectAsStateWithLifecycle()
+    val isCheckingUpdate by viewModel.isCheckingUpdate.collectAsStateWithLifecycle()
+    val updateDownloadState by viewModel.updateDownloadState.collectAsStateWithLifecycle()
 
     val profileA = profiles[SpeakerSide.A] ?: SpeakerProfile(
         side = SpeakerSide.A,
@@ -135,6 +139,8 @@ fun StudioScreen(
     val micDeniedStr = stringResource(R.string.mic_permission_denied)
     val importFailedStr = stringResource(R.string.audio_import_failed)
     val photoFailedStr = stringResource(R.string.photo_import_failed)
+    val updateUpToDateStr = stringResource(R.string.update_up_to_date, com.example.BuildConfig.VERSION_NAME)
+    val updateFailedStr = stringResource(R.string.update_check_failed)
 
     LaunchedEffect(viewModel) {
         viewModel.toastMessage.collect { msg ->
@@ -477,6 +483,14 @@ fun StudioScreen(
                 onAmoledTextBubblesChange = viewModel::setAmoledTextBubbles,
                 onTimerDisplayChange = viewModel::setTimerDisplay,
                 onWatchTutorial = viewModel::replayTutorial,
+                isCheckingUpdate = isCheckingUpdate,
+                onCheckForUpdates = {
+                    viewModel.checkForUpdates(
+                        manual = true,
+                        upToDateMessage = updateUpToDateStr,
+                        errorMessage = updateFailedStr,
+                    )
+                },
                 onDismiss = viewModel::closeSheet,
             )
         }
@@ -562,5 +576,19 @@ fun StudioScreen(
             onSave = { newText -> viewModel.editMessageText(target, newText) },
             onDismiss = { editingMessage = null },
         )
+    }
+
+    // App update available dialog with direct in-app APK download & installer launch
+    if (!showSplash && !showTutorial) {
+        availableUpdate?.let { update ->
+            UpdateAvailableDialog(
+                updateInfo = update,
+                downloadState = updateDownloadState,
+                onStartDownload = viewModel::startUpdateDownload,
+                onCancelDownload = viewModel::cancelUpdateDownload,
+                onInstallReadyApk = viewModel::installDownloadedApk,
+                onDismiss = viewModel::dismissUpdateDialog,
+            )
+        }
     }
 }

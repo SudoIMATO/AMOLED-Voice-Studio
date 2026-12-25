@@ -98,7 +98,7 @@
 
     <!-- Branding & Startup -->
     <string name="made_by_imato">made by IMATO</string>
-    <string name="made_by_imato_version">made by IMATO · v3.0</string>
+    <string name="made_by_imato_version">made by IMATO · v3.1</string>
 
     <!-- Tutorial -->
     <string name="action_watch_tutorial">Watch Tutorial</string>
@@ -146,10 +146,27 @@
     <!-- Creator Showcase -->
     <string name="creator_badge_live">LIVE PROFILE</string>
     <string name="creator_badge_label">CREATOR</string>
-    <string name="creator_subtitle">Creator of AMOLED Voice Studio · v3.0</string>
+    <string name="creator_subtitle">Creator of AMOLED Voice Studio · v3.1</string>
     <string name="creator_default_bio">Audio • Visuals • Minimal Mobile Apps</string>
     <string name="creator_follow_cta">Follow @imato_san</string>
     <string name="creator_opening_ig">Opening Instagram…</string>
     <string name="creator_back_studio">Back to Studio</string>
     <string name="cd_close_creator">Close creator showcase</string>
+
+    <!-- App Updates -->
+    <string name="action_check_updates">Check for Updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_available_title">Update Available</string>
+    <string name="update_available_desc">A newer version of AMOLED Voice Studio is ready to download from GitHub Releases.</string>
+    <string name="update_notes_label">What\'s new</string>
+    <string name="update_download_cta">Download &amp; Install</string>
+    <string name="update_open_release_cta">Open Release</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_ready_install">Ready to install</string>
+    <string name="update_install_now">Install Now</string>
+    <string name="update_retry">Retry</string>
+    <string name="update_allow_installs">Allow installs from this app, then tap Install Now.</string>
+    <string name="update_later">Later</string>
+    <string name="update_up_to_date">You\'re on the latest version (v%1$s)</string>
+    <string name="update_check_failed">Could not check for updates right now.</string>
 </resources>

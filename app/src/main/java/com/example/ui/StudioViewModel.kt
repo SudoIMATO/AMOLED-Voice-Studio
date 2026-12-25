@@ -6,10 +6,16 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.audio.AudioPlaybackEngine
 import com.example.audio.AudioRecorderEngine
+import com.example.data.AppUpdateChecker
+import com.example.data.AppUpdateDownloader
+import com.example.data.AppUpdateInfo
 import com.example.data.CreatorProfileFetcher
 import com.example.data.StudioDatabase
 import com.example.data.StudioPreferences
 import com.example.data.StudioRepository
+import com.example.data.UpdateCheckResult
+import com.example.data.UpdateDownloadState
+import java.io.File
 import com.example.model.ActiveSheet
 import com.example.model.AvatarPreset
 import com.example.model.CanvasMode
@@ -118,9 +124,20 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
     private val _showCreatorShowcase = MutableStateFlow(false)
     val showCreatorShowcase: StateFlow<Boolean> = _showCreatorShowcase.asStateFlow()
 
+    private val _availableUpdate = MutableStateFlow<AppUpdateInfo?>(null)
+    val availableUpdate: StateFlow<AppUpdateInfo?> = _availableUpdate.asStateFlow()
+
+    private val _isCheckingUpdate = MutableStateFlow(false)
+    val isCheckingUpdate: StateFlow<Boolean> = _isCheckingUpdate.asStateFlow()
+
+    private val _updateDownloadState = MutableStateFlow<UpdateDownloadState>(UpdateDownloadState.Idle)
+    val updateDownloadState: StateFlow<UpdateDownloadState> = _updateDownloadState.asStateFlow()
+
     private var hasCompletedTutorialCache: Boolean? = null
     private var cleanFadeJob: Job? = null
     private var creatorRefreshJob: Job? = null
+    private var updateCheckJob: Job? = null
+    private var updateDownloadJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -135,6 +152,69 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
             }
         }
         refreshCreatorProfile(force = false)
+        checkForUpdates(manual = false)
+    }
+
+    // --- App Updates (GitHub Releases) ---
+
+    fun checkForUpdates(
+        manual: Boolean,
+        upToDateMessage: String = "",
+        errorMessage: String = "",
+    ) {
+        if (updateCheckJob?.isActive == true) return
+        updateCheckJob = viewModelScope.launch {
+            if (manual) _isCheckingUpdate.value = true
+            when (val result = AppUpdateChecker.checkLatestRelease()) {
+                is UpdateCheckResult.UpdateAvailable -> {
+                    _availableUpdate.value = result.info
+                }
+                is UpdateCheckResult.UpToDate -> {
+                    if (manual && upToDateMessage.isNotBlank()) {
+                        _toastMessage.tryEmit(upToDateMessage)
+                    }
+                }
+                UpdateCheckResult.Unavailable -> {
+                    if (manual && errorMessage.isNotBlank()) {
+                        _toastMessage.tryEmit(errorMessage)
+                    }
+                }
+            }
+            if (manual) _isCheckingUpdate.value = false
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        updateDownloadJob?.cancel()
+        _updateDownloadState.value = UpdateDownloadState.Idle
+        _availableUpdate.value = null
+    }
+
+    fun startUpdateDownload() {
+        val info = _availableUpdate.value ?: return
+        if (!info.hasDirectApk) return
+        updateDownloadJob?.cancel()
+        updateDownloadJob = viewModelScope.launch {
+            AppUpdateDownloader.downloadApk(getApplication(), info.downloadUrl).collect { state ->
+                _updateDownloadState.value = state
+                if (state is UpdateDownloadState.ReadyToInstall) {
+                    runCatching {
+                        AppUpdateDownloader.launchInstaller(getApplication(), state.apkFile)
+                    }
+                }
+            }
+        }
+    }
+
+    fun cancelUpdateDownload() {
+        updateDownloadJob?.cancel()
+        _updateDownloadState.value = UpdateDownloadState.Idle
+    }
+
+    fun installDownloadedApk(apkFile: File): Boolean {
+        return runCatching {
+            AppUpdateDownloader.launchInstaller(getApplication(), apkFile)
+        }.getOrDefault(false)
     }
 
     // --- Creator Showcase (@imato_san) ---

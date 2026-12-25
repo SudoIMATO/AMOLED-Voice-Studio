@@ -17,6 +17,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FiberManualRecord
 import androidx.compose.material.icons.rounded.PlayCircleOutline
+import androidx.compose.material.icons.rounded.SystemUpdateAlt
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -60,6 +62,8 @@ fun StyleSheet(
     onAmoledTextBubblesChange: (Boolean) -> Unit,
     onTimerDisplayChange: (TimerDisplay) -> Unit,
     onWatchTutorial: () -> Unit,
+    isCheckingUpdate: Boolean,
+    onCheckForUpdates: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     StudioModalSheet(
@@ -277,6 +281,46 @@ fun StyleSheet(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = stringResource(R.string.action_watch_tutorial),
+                    color = TextPrimary,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
+        }
+
+        // Check for Updates button (opens GitHub Release / APK download in browser)
+        LiquidGlassPillButton(
+            onClick = onCheckForUpdates,
+            enabled = !isCheckingUpdate,
+            visualHeight = 44.dp,
+            cornerRadius = 14.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("check_updates_button"),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                if (isCheckingUpdate) {
+                    CircularProgressIndicator(
+                        color = Color.White,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(16.dp),
+                    )
+                } else {
+                    Icon(
+                        imageVector = Icons.Rounded.SystemUpdateAlt,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(17.dp),
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(
+                        if (isCheckingUpdate) R.string.update_checking else R.string.action_check_updates,
+                    ),
                     color = TextPrimary,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,
