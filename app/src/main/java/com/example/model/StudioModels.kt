@@ -79,6 +79,7 @@ data class StudioSettings(
     val soloAudioPath: String = "",
     val soloDurationMs: Long = 20_000L,
     val soloPeaks: List<Float> = emptyList(),
+    val showSeenReceipt: Boolean = true,
 )
 
 data class SpeakerProfile(

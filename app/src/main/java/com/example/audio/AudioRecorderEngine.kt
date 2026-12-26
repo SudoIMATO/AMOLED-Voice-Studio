@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
-import kotlin.math.sqrt
+import kotlin.math.pow
 
 /**
  * Local microphone recorder writing AAC (.m4a) into app-private storage,
@@ -101,18 +101,36 @@ class AudioRecorderEngine(
             return
         }
 
-        val normalized = WaveformUtils.normalizeForDisplay(
-            capturedPeaks.ifEmpty { listOf(0.25f, 0.45f, 0.35f, 0.6f) },
-            targetCount = 48,
-        )
+        val rawEnvelope = if (capturedPeaks.isEmpty()) {
+            listOf(0f, 0.25f, 0.65f, 0.3f, 0f, 0.8f)
+        } else {
+            val peakMax = (capturedPeaks.maxOrNull() ?: 0f).coerceAtLeast(0.001f)
+            val resampled = WaveformUtils.resample(capturedPeaks, 64)
+            resampled.map { (it / peakMax).coerceIn(0f, 1f) }
+        }
+        val durationMs = WaveformUtils.readDurationMs(validFile).takeIf { it > 0L } ?: elapsed
         _recorderState.value = RecorderState(
             isRecording = false,
             hasPendingRecording = true,
             pendingFilePath = validFile.absolutePath,
-            elapsedMs = WaveformUtils.readDurationMs(validFile).takeIf { it > 0L } ?: elapsed,
-            livePeaks = normalized,
-            recordedPeaks = normalized,
+            elapsedMs = durationMs,
+            livePeaks = WaveformUtils.normalizeForDisplay(rawEnvelope, 48),
+            recordedPeaks = rawEnvelope,
         )
+
+        // Refine waveform from actual encoded audio bytes for true RMS loudness & silence dots
+        scope.launch {
+            val (exactDuration, exactPeaks) = WaveformUtils.analyzeAudioFile(validFile, buckets = 64)
+            if (_recorderState.value.pendingFilePath == validFile.absolutePath &&
+                _recorderState.value.hasPendingRecording
+            ) {
+                _recorderState.value = _recorderState.value.copy(
+                    elapsedMs = exactDuration,
+                    livePeaks = WaveformUtils.normalizeForDisplay(exactPeaks, 48),
+                    recordedPeaks = exactPeaks,
+                )
+            }
+        }
     }
 
     /**
@@ -164,8 +182,13 @@ class AudioRecorderEngine(
                 } catch (_: Exception) {
                     0
                 }
-                // Apply square-root perceptually so normal voice registers clearly
-                val norm = sqrt((rawAmp / 32767f).coerceIn(0f, 1f)).coerceIn(0.08f, 1f)
+                val rawNorm = (rawAmp / 32767f).coerceIn(0f, 1f)
+                // Gate true silence to 0f (dot), keep soft vs loud speech clearly separated
+                val norm = if (rawNorm < 0.03f) {
+                    0f
+                } else {
+                    ((rawNorm - 0.03f) / 0.97f).pow(0.85f).coerceIn(0f, 1f)
+                }
                 capturedPeaks.add(norm)
                 val preview = if (capturedPeaks.size > 48) {
                     capturedPeaks.takeLast(48)

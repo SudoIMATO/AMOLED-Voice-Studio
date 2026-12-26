@@ -247,7 +247,7 @@ fun StudioScreen(
                                 speakerProfile = speakerProfile,
                                 settings = settings,
                                 playbackState = playbackState,
-                                showSeenReceipt = index == lastSpeakerBIndex,
+                                showSeenReceipt = settings.showSeenReceipt && index == lastSpeakerBIndex,
                                 isCleanMode = isCleanMode,
                                 onTapCycleReaction = {
                                     if (!isCleanMode) {
@@ -499,6 +499,8 @@ fun StudioScreen(
             ChatSheet(
                 activeSpeaker = activeSpeaker,
                 profiles = profiles,
+                showSeenReceipt = settings.showSeenReceipt,
+                onShowSeenReceiptChange = viewModel::setShowSeenReceipt,
                 onAddTimestamp = viewModel::addTimestamp,
                 onUpdateProfile = viewModel::updateProfile,
                 onImportAvatarUri = { side, uri ->

@@ -39,15 +39,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import coil.compose.AsyncImage
 import java.io.File
+import kotlin.math.ceil
 import com.example.R
 import com.example.model.MessageType
 import com.example.model.PlaybackState
@@ -124,7 +129,38 @@ fun MessageItemRow(
                 horizontalAlignment = if (isRight) Alignment.End else Alignment.Start,
             ) {
                 BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                    val maxBubbleWidth = maxWidth * 0.78f
+                    val density = LocalDensity.current
+                    val textMeasurer = rememberTextMeasurer()
+                    val avatarSpace = if (speakerProfile.showAvatarBesideBubbles) 34.dp else 0.dp
+                    val maxBubbleWidth = ((maxWidth - avatarSpace) * 0.76f).coerceAtLeast(80.dp)
+                    val hPad = 14.dp
+                    val vPad = 9.dp
+                    val bubbleTextStyle = TextStyle(
+                        color = TextPrimary,
+                        fontSize = 14.sp,
+                        lineHeight = 19.sp,
+                    )
+                    val maxTextWidthPx = with(density) {
+                        (maxBubbleWidth - hPad * 2).toPx().toInt().coerceAtLeast(1)
+                    }
+                    val measuredLayout = remember(message.text, maxTextWidthPx, bubbleTextStyle) {
+                        textMeasurer.measure(
+                            text = message.text,
+                            style = bubbleTextStyle,
+                            constraints = Constraints(maxWidth = maxTextWidthPx),
+                        )
+                    }
+                    val widestLinePx = remember(measuredLayout) {
+                        var maxLine = 0f
+                        for (i in 0 until measuredLayout.lineCount) {
+                            val lineW = measuredLayout.getLineRight(i) - measuredLayout.getLineLeft(i)
+                            if (lineW > maxLine) maxLine = lineW
+                        }
+                        maxLine
+                    }
+                    val tightBubbleWidth = with(density) {
+                        (ceil(widestLinePx).toDp() + hPad * 2 + 1.dp).coerceIn(36.dp, maxBubbleWidth)
+                    }
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -146,7 +182,7 @@ fun MessageItemRow(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .widthIn(max = maxBubbleWidth)
+                                    .width(tightBubbleWidth)
                                     .clip(bubbleShape)
                                     .background(fillColor, bubbleShape)
                                     .then(
@@ -166,13 +202,11 @@ fun MessageItemRow(
                                         onClick = onTapCycleReaction,
                                         onLongClick = if (!isCleanMode) onLongPressActions else null,
                                     )
-                                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                                    .padding(horizontal = hPad, vertical = vPad),
                             ) {
                                 Text(
                                     text = message.text,
-                                    color = TextPrimary,
-                                    fontSize = 13.5.sp,
-                                    lineHeight = 18.sp,
+                                    style = bubbleTextStyle,
                                 )
                             }
 

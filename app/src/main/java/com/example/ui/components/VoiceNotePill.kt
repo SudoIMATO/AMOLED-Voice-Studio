@@ -217,9 +217,9 @@ fun VoiceNotePill(
             ) {
                 val density = LocalDensity.current
                 val widthPx = with(density) { maxWidth.toPx() }
-                val barWidthPx = with(density) { 3.dp.toPx() }
-                val minGapPx = with(density) { 2.5.dp.toPx() }
-                val maxGapPx = with(density) { 3.5.dp.toPx() }
+                val barWidthPx = with(density) { 2.8.dp.toPx() }
+                val minGapPx = with(density) { 2.4.dp.toPx() }
+                val maxGapPx = with(density) { 3.6.dp.toPx() }
                 val targetGapPx = with(density) { 3.dp.toPx() }
 
                 val layout = remember(widthPx, barWidthPx) {
@@ -240,8 +240,9 @@ fun VoiceNotePill(
                         .fillMaxWidth()
                         .height(34.dp),
                 ) {
-                    val minBarH = 4.dp.toPx()
-                    val maxBarH = 30.dp.toPx()
+                    // Silence renders as a crisp circular dot (height == barWidth)
+                    val minBarH = barWidthPx
+                    val maxBarH = 31.dp.toPx()
                     val cornerR = barWidthPx / 2f
 
                     if (!isActiveVisual) {
@@ -352,8 +353,12 @@ private fun DrawScope.drawWaveformBars(
     val centerY = size.height / 2f
     var x = 0f
     for (i in bars.indices) {
-        val amp = bars[i].coerceIn(0.12f, 1f)
-        val barH = (minHeightPx + (maxHeightPx - minHeightPx) * amp).coerceAtMost(size.height)
+        val amp = bars[i].coerceIn(0f, 1f)
+        val barH = if (amp <= 0.02f) {
+            minHeightPx
+        } else {
+            (minHeightPx + (maxHeightPx - minHeightPx) * amp).coerceAtMost(size.height)
+        }
         val top = centerY - barH / 2f
         drawRoundRect(
             color = color,

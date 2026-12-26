@@ -433,18 +433,23 @@ private fun LiveRecorderWaveform(
     modifier: Modifier = Modifier,
 ) {
     Canvas(modifier = modifier) {
-        val barWidth = 3.dp.toPx()
+        val barWidth = 2.8.dp.toPx()
         val gap = 3.dp.toPx()
         val maxBars = ((size.width + gap) / (barWidth + gap)).toInt().coerceAtLeast(1)
         val visible = if (peaks.size > maxBars) peaks.takeLast(maxBars) else peaks
         val centerY = size.height / 2f
-        val minH = 4.dp.toPx()
+        val minH = barWidth
         val maxH = size.height
         val cornerR = barWidth / 2f
 
         var x = size.width - visible.size * barWidth - (visible.size - 1).coerceAtLeast(0) * gap
         visible.forEach { amp ->
-            val h = (minH + (maxH - minH) * amp.coerceIn(0.08f, 1f)).coerceAtMost(size.height)
+            val clamped = amp.coerceIn(0f, 1f)
+            val h = if (clamped <= 0.02f) {
+                minH
+            } else {
+                (minH + (maxH - minH) * clamped).coerceAtMost(size.height)
+            }
             drawRoundRect(
                 color = Color.White,
                 topLeft = Offset(x, centerY - h / 2f),

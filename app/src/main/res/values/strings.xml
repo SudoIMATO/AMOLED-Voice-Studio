@@ -67,6 +67,7 @@
     <string name="action_upload_avatar">Upload</string>
     <string name="label_story_ring">Header Story Ring</string>
     <string name="label_show_bubble_avatar">Show Avatar Beside Bubbles</string>
+    <string name="label_show_seen_receipt">Show \"Seen\" Receipt</string>
 
     <!-- Message Actions -->
     <string name="action_edit_message">Edit Text</string>
@@ -98,7 +99,7 @@
 
     <!-- Branding & Startup -->
     <string name="made_by_imato">made by IMATO</string>
-    <string name="made_by_imato_version">made by IMATO · v3.3</string>
+    <string name="made_by_imato_version">made by IMATO · v3.4</string>
 
     <!-- Tutorial -->
     <string name="action_watch_tutorial">Watch Tutorial</string>
@@ -146,7 +147,7 @@
     <!-- Creator Showcase -->
     <string name="creator_badge_live">LIVE PROFILE</string>
     <string name="creator_badge_label">CREATOR</string>
-    <string name="creator_subtitle">Creator of AMOLED Voice Studio · v3.3</string>
+    <string name="creator_subtitle">Creator of AMOLED Voice Studio · v3.4</string>
     <string name="creator_default_bio">Audio • Visuals • Minimal Mobile Apps</string>
     <string name="creator_follow_cta">Follow @imato_san</string>
     <string name="creator_opening_ig">Opening Instagram…</string>

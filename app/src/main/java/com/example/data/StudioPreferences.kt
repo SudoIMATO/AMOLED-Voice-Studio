@@ -38,6 +38,7 @@ class StudioPreferences(private val context: Context) {
         val CREATOR_BIO = stringPreferencesKey("creator_bio")
         val CREATOR_AVATAR_PATH = stringPreferencesKey("creator_avatar_path")
         val CREATOR_LAST_SYNCED_MS = longPreferencesKey("creator_last_synced_ms")
+        val SHOW_SEEN_RECEIPT = booleanPreferencesKey("show_seen_receipt")
     }
 
     val hasCompletedTutorialFlow: Flow<Boolean> = context.studioDataStore.data.map { prefs ->
@@ -71,6 +72,7 @@ class StudioPreferences(private val context: Context) {
             soloAudioPath = prefs[Keys.SOLO_AUDIO_PATH] ?: "",
             soloDurationMs = prefs[Keys.SOLO_DURATION_MS] ?: 20_000L,
             soloPeaks = WaveformUtils.deserializePeaks(prefs[Keys.SOLO_PEAKS] ?: ""),
+            showSeenReceipt = prefs[Keys.SHOW_SEEN_RECEIPT] ?: true,
         )
     }
 
@@ -105,6 +107,10 @@ class StudioPreferences(private val context: Context) {
 
     suspend fun setAmoledTextBubbles(enabled: Boolean) {
         context.studioDataStore.edit { it[Keys.AMOLED_TEXT_BUBBLES] = enabled }
+    }
+
+    suspend fun setShowSeenReceipt(enabled: Boolean) {
+        context.studioDataStore.edit { it[Keys.SHOW_SEEN_RECEIPT] = enabled }
     }
 
     suspend fun setTimerDisplay(display: TimerDisplay) {

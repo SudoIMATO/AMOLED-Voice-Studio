@@ -54,6 +54,8 @@ import com.example.ui.theme.TextPrimary
 fun ChatSheet(
     activeSpeaker: SpeakerSide,
     profiles: Map<SpeakerSide, SpeakerProfile>,
+    showSeenReceipt: Boolean,
+    onShowSeenReceiptChange: (Boolean) -> Unit,
     onAddTimestamp: (String) -> Unit,
     onUpdateProfile: (SpeakerProfile) -> Unit,
     onImportAvatarUri: (SpeakerSide, android.net.Uri) -> Unit,
@@ -289,6 +291,12 @@ fun ChatSheet(
                 title = stringResource(R.string.label_show_bubble_avatar),
                 checked = editedProfile.showAvatarBesideBubbles,
                 onCheckedChange = { onUpdateProfile(editedProfile.copy(showAvatarBesideBubbles = it)) },
+            )
+
+            StudioToggleRow(
+                title = stringResource(R.string.label_show_seen_receipt),
+                checked = showSeenReceipt,
+                onCheckedChange = onShowSeenReceiptChange,
             )
         }
 

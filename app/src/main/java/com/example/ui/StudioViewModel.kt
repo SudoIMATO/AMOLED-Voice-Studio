@@ -371,6 +371,10 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch { repository.setAmoledTextBubbles(enabled) }
     }
 
+    fun setShowSeenReceipt(enabled: Boolean) {
+        viewModelScope.launch { repository.setShowSeenReceipt(enabled) }
+    }
+
     fun setTimerDisplay(display: TimerDisplay) {
         viewModelScope.launch { repository.setTimerDisplay(display) }
     }

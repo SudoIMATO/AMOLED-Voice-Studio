@@ -343,6 +343,7 @@ class StudioRepository(
     suspend fun setFillColor(argb: Int) = prefs.setFillColor(argb)
     suspend fun applyPreset(preset: PillStylePreset) = prefs.applyPreset(preset)
     suspend fun setAmoledTextBubbles(enabled: Boolean) = prefs.setAmoledTextBubbles(enabled)
+    suspend fun setShowSeenReceipt(enabled: Boolean) = prefs.setShowSeenReceipt(enabled)
     suspend fun setTimerDisplay(display: TimerDisplay) = prefs.setTimerDisplay(display)
     suspend fun setPlaybackSpeed(speed: Float) = prefs.setPlaybackSpeed(speed)
     suspend fun setSoloAudio(path: String, durationMs: Long, peaks: List<Float>) =
